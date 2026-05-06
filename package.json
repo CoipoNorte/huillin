@@ -1,0 +1,48 @@
+{
+  "name": "huillin",
+  "private": true,
+  "version": "1.0.0",
+  "description": "App de Recortes Huillin",
+  "main": "electron/main.cjs",
+  "author": "CoipoNorte",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently \"vite --host 127.0.0.1\" \"wait-on tcp:5173 && electron .\"",
+    "build": "vite build",
+    "build:electron": "vite build && node build.cjs"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tesseract.js": "^5.1.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.0",
+    "electron": "^31.0.0",
+    "electron-builder": "24.13.3",
+    "vite": "^6.0.0",
+    "wait-on": "^8.0.1",
+    "rcedit": "^4.0.1"
+  },
+  "build": {
+    "appId": "com.huillin.app",
+    "productName": "Huillin",
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "icon": "electron/icon-build.ico",
+      "target": ["nsis", "portable"],
+      "signingHashAlgorithms": ["sha256"],
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "runAfterFinish": false,
+      "installerIcon": "electron/icon-build.ico",
+      "uninstallerIcon": "electron/icon-build.ico"
+    }
+  }
+}
